@@ -70,3 +70,40 @@ npm run build
 - 状态流转由 `local-service.ts` 统一落盘，模块级字段校验和动作规则在
   `frontend/src/domain/<模块>.ts`，共享页面不写业务判断。
 - 想回到初始数据：清掉浏览器里 `script-guard-desk:entries` 这一项，或调用 `resetModule(模块)`。
+
+## 现场简报编辑台与访客公告页（独立多页应用）
+
+除 Vue 工作台外，`frontend/` 根目录还有一套零框架、纯 ESM 的现场简报流程，
+Vite 已把 `desk.html`、`bulletin.html` 都登记为多页构建入口：
+
+| 页面 | 地址 | 文件 |
+| --- | --- | --- |
+| 编辑台（值班人/编辑） | `/desk.html` | `desk.html` + `desk.js` + `bulletin-store.js` |
+| 访客公告页（公开 DOM） | `/bulletin.html` | `bulletin.html` + `bulletin-page.js` |
+| 安全渲染器（白名单、配图说明隔离） | — | `bulletin.js` |
+| 共享样式 | — | `bulletin.css` |
+
+数据保存在 localStorage 键 `field-bulletin-desk:v1`（旧单键 `field-bulletin`
+会一次性迁移为一条已发布稿）。每份简报是带 `id` 的独立记录，字段含
+`title / body / caption（配图说明，仅编辑核对）/ approvedAt / withdrawn`；
+`publishedId` 是公开页唯一生效稿指针，`suspended` 是站点级临时停发闸门。
+
+关键规则：
+
+- 多窗口各自保存不同稿件不再互相覆盖；每个编辑标签用 `sessionStorage`
+  记住自己打开的稿件，重开仍回到本窗口那份。
+- 配图说明是独立字段，只有编辑台核对预览（`[data-editor-only]` 黄框）读取；
+  公开渲染链路不读取 `caption`，正文渲染器只保留 `P/EM/STRONG/B/BR/H2/H3/
+  UL/OL/LI/BLOCKQUOTE`，非白名单子树整棵丢弃（旧实现会复制非白名单标签内文字）。
+- 停发期间 `/bulletin.html` 只渲染停发提示并清空稿件容器；编辑台仍可保存、
+  核准、发布、撤回。解除停发（一次点击、不另选稿件）恢复停发前生效稿；
+  停发期间核准的待发稿留在待发列表，由编辑显式「发布」切换公开页。
+- `publishDraft` 幂等：对已是生效稿的重复提交不追加发布流水；编辑台底部
+  「操作记录」可逐笔核对。跨标签通过 `storage` 事件实时刷新，公开页在
+  `visibilitychange/pageshow` 时也会重算。
+- 编辑台底部「重置为演练初始数据」（两次点击确认）可恢复到仅《东门服务台通告》
+  已发布的演练起点。
+
+两轮双标签演练（东门稿停发/解除 + 西门待发稿发布；以及仅东门稿的一轮）
+的人工步骤、自动驾驶器与报告见 `../drill/README.md`
+（`drill/drill-report.md`、`drill/preview/drill-report.md`，79 项断言全过）。

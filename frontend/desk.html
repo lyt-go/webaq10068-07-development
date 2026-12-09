@@ -1,3 +1,108 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>现场简报编辑台</title></head>
-<body><nav><a href="/">返回工作台</a></nav><main><h1>现场简报编辑台</h1><label>简报正文<textarea id="draft"></textarea></label><button id="save">保存简报</button><article id="published" aria-label="已发布简报"></article></main><script type="module" src="./desk.js"></script></body></html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>现场简报编辑台</title>
+    <link rel="stylesheet" href="./bulletin.css" />
+  </head>
+  <body class="desk-body">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <h1>现场简报编辑台</h1>
+        <nav class="topnav" aria-label="页面导航">
+          <a href="/bulletin.html" id="public-link" target="_blank" rel="noopener">打开访客公告页 ↗</a>
+          <a href="/">返回工作台</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="desk-layout">
+      <section class="card suspension-card" id="suspension-card" aria-labelledby="suspension-heading">
+        <div class="card-head">
+          <h2 id="suspension-heading">站点公告 · 临时停发</h2>
+          <span id="suspension-status" class="status-pill" data-state="open" data-testid="suspension-status">正常发布中</span>
+        </div>
+        <p id="suspension-detail" class="muted"></p>
+        <div class="row-actions">
+          <button id="suspend-btn" type="button" class="btn btn-warn" data-testid="suspend-toggle">临时停发</button>
+          <span class="hint">
+            停发期间，访客公告页只显示停发提示，已发布稿与新保存的待发稿仍可在本台处理。
+            点一次“解除停发”即恢复停发前的生效稿；停发期间核准的待发稿保留在下方列表，由编辑显式“发布”。
+          </span>
+        </div>
+      </section>
+
+      <div class="desk-grid">
+        <section class="card list-card" aria-labelledby="list-heading">
+          <div class="card-head">
+            <h2 id="list-heading">简报稿件 · 待发列表</h2>
+            <button id="new-draft" type="button" class="btn btn-primary" data-testid="new-draft">＋ 新建简报</button>
+          </div>
+          <div id="draft-list" class="draft-list" aria-live="polite"></div>
+        </section>
+
+        <section class="card editor-card" aria-labelledby="editor-heading">
+          <div class="card-head">
+            <h2 id="editor-heading">编辑核对</h2>
+            <span id="editor-status" class="status-pill" data-status="none">未选择稿件</span>
+          </div>
+
+          <div id="editor-empty" class="editor-empty" hidden>从左侧列表打开一份简报，或点击“新建简报”。</div>
+
+          <form id="editor-form" class="editor-form" novalidate>
+            <label class="field" for="title">
+              简报标题
+              <input id="title" name="title" type="text" maxlength="120" autocomplete="off" placeholder="例如：西门开放补充通告" />
+            </label>
+
+            <label class="field" for="draft">
+              简报正文（可使用 &lt;p&gt;、&lt;strong&gt;/&lt;b&gt;、&lt;em&gt;、&lt;br&gt; 等排版标签）
+              <textarea id="draft" name="body" rows="9" spellcheck="false" placeholder="在此填写对外发布的正文"></textarea>
+            </label>
+
+            <label class="field" for="caption">
+              配图说明（只供编辑核对，独立字段，绝不进入公开 DOM）
+              <input id="caption" name="caption" type="text" maxlength="300" autocomplete="off" placeholder="例如：配图说明：西门北侧通道指示牌，编辑核对用" />
+            </label>
+
+            <div class="row-actions editor-actions">
+              <button id="save" type="submit" class="btn btn-primary" data-testid="save-briefing">保存简报</button>
+              <button id="approve-btn" type="button" class="btn" data-testid="approve-briefing">核准为待发</button>
+              <button id="publish-btn" type="button" class="btn btn-success" data-testid="publish-briefing">发布到公开页</button>
+              <button id="withdraw-btn" type="button" class="btn btn-ghost">撤回</button>
+              <span id="editor-feedback" class="feedback" role="status" aria-live="polite"></span>
+            </div>
+
+            <div class="preview-block">
+              <h3>编辑核对预览（正文按公开规则渲染；配图说明仅本台可见）</h3>
+              <div id="editor-preview" class="editor-preview" data-testid="editor-preview"></div>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <section class="card public-preview-card" aria-labelledby="published-heading">
+        <div class="card-head">
+          <h2 id="published-heading">访客公开页当前效果（与 /bulletin.html 同一渲染链路，不含配图说明）</h2>
+          <a class="btn btn-ghost" href="/bulletin.html" target="_blank" rel="noopener">在另一个标签打开公开页</a>
+        </div>
+        <article id="published" class="public-article-preview" aria-label="已发布简报"></article>
+      </section>
+
+      <section class="card log-card" aria-labelledby="log-heading">
+        <div class="card-head">
+          <h2 id="log-heading">操作记录（发布笔数以这里的流水为准，重复提交不会新增）</h2>
+          <button id="reset-seed" type="button" class="btn btn-ghost btn-small" data-testid="reset-seed">重置为演练初始数据</button>
+        </div>
+        <ol id="activity-log" class="activity-log" data-testid="activity-log"></ol>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      现场简报编辑台 · 纯本机页面 + localStorage 演练 · 访客公告页：<a href="/bulletin.html">/bulletin.html</a>
+    </footer>
+
+    <script type="module" src="./desk.js"></script>
+  </body>
+</html>

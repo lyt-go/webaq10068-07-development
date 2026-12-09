@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>现场公告</title>
+    <link rel="stylesheet" href="./bulletin.css" />
+  </head>
+  <body class="public-body">
+    <header class="site-header">
+      <div class="site-header-inner">
+        <div class="brand" style="font-size:18px;font-weight:800;color:var(--brand-dark);">现场公告</div>
+        <nav class="site-nav" aria-label="页面导航">
+          <a href="/desk.html">编辑台</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="public-main">
+      <!-- 停发期间唯一可见内容：只渲染停发提示，稿件容器被清空且隐藏 -->
+      <section id="suspension-notice" class="notice" data-testid="suspension-notice" role="status" aria-live="polite" hidden>
+        <span class="notice-icon" aria-hidden="true">⏸</span>
+        <h1>站点公告临时停发</h1>
+        <p>值班人已暂停站点公告的对外展示。停发期间本页只显示本提示；已发布稿与新保存的待发稿仍在编辑台处理，解除停发后恢复。</p>
+        <span class="notice-since" id="suspension-since"></span>
+      </section>
+
+      <!-- 正常状态：只渲染当前唯一生效稿的标题与正文；配图说明字段从不进入本页 -->
+      <article id="public-article" class="bulletin-page-article" data-testid="public-article" hidden>
+        <h1 class="bulletin-title" id="public-title"></h1>
+        <div class="bulletin-body" id="public-body" data-testid="public-body"></div>
+        <footer class="bulletin-meta" id="public-meta"></footer>
+      </article>
+
+      <section id="empty-notice" class="empty-notice" data-testid="empty-notice" hidden>
+        <h1 style="margin:0 0 8px;font-size:20px;">暂无已发布公告</h1>
+        <p style="margin:0;">编辑台尚未发布任何简报。</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>现场公告 · 本机演练页面 · 内容来自本机编辑台</span>
+    </footer>
+
+    <script type="module" src="./bulletin-page.js"></script>
+  </body>
+</html>

@@ -1,0 +1,407 @@
+{
+  "baseUrl": "http://127.0.0.1:4173",
+  "chromePath": "/opt/s11-playwright-browsers/chromium-1194/chrome-linux/chrome",
+  "at": "2026-12-09T13:14:59.184Z",
+  "total": 79,
+  "passed": 79,
+  "failed": 0,
+  "pageErrors": [],
+  "consoleErrors": [],
+  "checks": [
+    {
+      "name": "R1-01 编辑台播种东门稿且在列表中",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1-02 编辑台默认打开东门稿标题",
+      "ok": true,
+      "detail": "东门服务台通告"
+    },
+    {
+      "name": "R1-03 编辑台正文含东门加粗指引",
+      "ok": true,
+      "detail": "<p>东门服务台稿：东门服务台今日正常对外服务，提供咨询、物品寄存与失物招领。</p><p><strong>加粗指引：请从东门南侧通道有序排队，凭预约码核验后入场。</strong></p>"
+    },
+    {
+      "name": "R1-04 编辑台“公开效果”预览显示东门正文与加粗",
+      "ok": true,
+      "detail": "东门服务台通告\n\n东门服务台稿：东门服务台今日正常对外服务，提供咨询、物品寄存与失物招领。\n\n加粗指引：请从东门南侧通道有序排队，凭预约码核验后入场。"
+    },
+    {
+      "name": "R1-05 编辑台公开预览无配图区块",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1-06 访客公开页初始显示东门稿正文",
+      "ok": true,
+      "detail": "东门服务台稿：东门服务台今日正常对外服务，提供咨询、物品寄存与失物招领。\n\n加粗指引：请从东门南侧通道有序排队，凭预约码核验后入场。"
+    },
+    {
+      "name": "R1-07 东门稿加粗指引渲染为 strong 节点",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1-08 初始东门页：公开 DOM 不含配图说明唯一标记",
+      "ok": true,
+      "detail": "CAPTION_SECRET_WEST_7Q2"
+    },
+    {
+      "name": "R1-08 初始东门页：公开页面可见文字不含配图说明句子",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1-08 初始东门页：公开 DOM 不含配图说明原文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1-08 初始东门页：公开 DOM 无配图说明/图片节点",
+      "ok": true,
+      "detail": "forbidden nodes=0"
+    },
+    {
+      "name": "R1-09 第二窗口保存了独立的 B 稿记录",
+      "ok": true,
+      "detail": "draft-mxg5h4vz-3axbrz"
+    },
+    {
+      "name": "R1-10 B 窗口编辑器保留 B 稿正文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1-11 先保存的窗口重开后仍是东门稿（不被后一次保存覆盖）",
+      "ok": true,
+      "detail": "<p>东门服务台稿：东门服务台今日正常对外服务，提供咨询、物品寄存与失物招领。</p><p><strong>加粗指引：请从东门南侧通道有序排队，凭预约码核验后入场。</strong></p>"
+    },
+    {
+      "name": "R1-12 重开后的 A 窗口看不到 B 稿正文标记",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1-13 列表中两份稿各自独立存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1-14 编辑台状态变为临时停发中",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1-15 停发操作记录恰好一笔",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1-16 停发后公开页只显示停发提示文案",
+      "ok": true,
+      "detail": "⏸\n站点公告临时停发\n\n值班人已暂停站点公告的对外展示。停发期间本页只显示本提示；已发布稿与新保存的待发稿仍在编辑台处理，解除停发后恢复。\n\n停发开始时间：2026-12-09 13:14（解除后本页自动恢复公告）"
+    },
+    {
+      "name": "R1-17 停发后稿件容器隐藏",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1-18 停发后稿件 DOM 已清空（无东门正文文字残留）",
+      "ok": true,
+      "detail": "\"\\n        \\n        \\n        \\n      \""
+    },
+    {
+      "name": "R1-19 停发后公开主区不含东门正文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1-20 停发期间保存出西门稿独立记录",
+      "ok": true,
+      "detail": "draft-mxg5h6un-j92vh1"
+    },
+    {
+      "name": "R1-21 西门稿初始为草稿状态",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1-22 编辑台核对预览显示配图说明原文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1-23 西门稿核准后进入待发列表（approved）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1-24 核准流水恰好一笔",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1-25 停发期间编辑台停发状态不变",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1-26 值班台待发列表实时反映西门核准稿",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1-27 停发期间西门待发稿不公开",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1-28 停发期间：公开 DOM 不含配图说明唯一标记",
+      "ok": true,
+      "detail": "CAPTION_SECRET_WEST_7Q2"
+    },
+    {
+      "name": "R1-28 停发期间：公开页面可见文字不含配图说明句子",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1-28 停发期间：公开 DOM 不含配图说明原文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1-28 停发期间：公开 DOM 无配图说明/图片节点",
+      "ok": true,
+      "detail": "forbidden nodes=0"
+    },
+    {
+      "name": "R1-29 点击一次解除后状态恢复正常发布中",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1-30 解除流水只新增一笔（点一次）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1-31 解除后东门稿仍为公开生效稿（Policy A）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1-32 解除后西门稿仍在待发列表（approved）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1-33 停发卡片说明解除结果与待发保留",
+      "ok": true,
+      "detail": "当前访客页生效稿：《东门服务台通告》。 最近一次解除停发（12-09 13:14:47）：解除临时停发：公开页恢复《东门服务台通告》；1 份已核准待发稿保留在待发列表 待发列表另有 1 份已核准稿件，需显式“发布”才会切换公开页。"
+    },
+    {
+      "name": "R1-34 解除并刷新后公开页恢复东门稿正文",
+      "ok": true,
+      "detail": "东门服务台稿：东门服务台今日正常对外服务，提供咨询、物品寄存与失物招领。\n\n加粗指引：请从东门南侧通道有序排队，凭预约码核验后入场。"
+    },
+    {
+      "name": "R1-35 解除后东门加粗指引仍为 strong",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1-36 解除后公开页尚未换成西门稿",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1-37 解除恢复东门时：公开 DOM 不含配图说明唯一标记",
+      "ok": true,
+      "detail": "CAPTION_SECRET_WEST_7Q2"
+    },
+    {
+      "name": "R1-37 解除恢复东门时：公开页面可见文字不含配图说明句子",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1-37 解除恢复东门时：公开 DOM 不含配图说明原文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1-37 解除恢复东门时：公开 DOM 无配图说明/图片节点",
+      "ok": true,
+      "detail": "forbidden nodes=0"
+    },
+    {
+      "name": "R1-38 重新打开原西门待发稿：标题正确",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1-39 重开后正文为西门稿",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1-40 重开后配图说明字段仍在（编辑核对用）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1-41 重开时实际状态为已核准待发",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1-42 发布前西门稿没有发布流水",
+      "ok": true,
+      "detail": "count=0"
+    },
+    {
+      "name": "R1-43 办理一次发布后西门稿成为生效稿",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1-44 西门稿恰好产生一笔发布记录",
+      "ok": true,
+      "detail": "count=1"
+    },
+    {
+      "name": "R1-45 发布反馈提示已切换",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1-46 列表中西门行标记为公开生效中",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1-47 对已生效稿重复点击发布不新增流水（UI 幂等）",
+      "ok": true,
+      "detail": "count=1"
+    },
+    {
+      "name": "R1-48 动作层重复发布返回 duplicated 且笔数不变",
+      "ok": true,
+      "detail": "{\"before\":1,\"after\":1,\"dup1\":true,\"dup2\":true}"
+    },
+    {
+      "name": "R1-49 编辑台公开效果预览换成西门正文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1-50 编辑台公开效果预览不含配图说明",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1-51 再次办理并刷新后公开页换成西门稿正文",
+      "ok": true,
+      "detail": "西门开放信息：西门侧门自今日起开放通行，可直达西侧停车场与接驳点。\n\n西门指引：步行访客请走西门北侧人行通道，开放时间 07:00–21:00。"
+    },
+    {
+      "name": "R1-52 西门加粗指引渲染为 strong",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1-53 访客页只显示实际生效的西门一份稿（无东门正文）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1-54 西门生效后：公开 DOM 不含配图说明唯一标记",
+      "ok": true,
+      "detail": "CAPTION_SECRET_WEST_7Q2"
+    },
+    {
+      "name": "R1-54 西门生效后：公开页面可见文字不含配图说明句子",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1-54 西门生效后：公开 DOM 不含配图说明原文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1-54 西门生效后：公开 DOM 无配图说明/图片节点",
+      "ok": true,
+      "detail": "forbidden nodes=0"
+    },
+    {
+      "name": "R2-01 全新上下文播种后只有东门一份稿",
+      "ok": true,
+      "detail": "rows=1, titles=[\"东门服务台通告\\n公开生效中\"]"
+    },
+    {
+      "name": "R2-02 不存在西门稿",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R2-03 公开页初始为东门稿",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R2-04 第二轮停发：公开页只显示停发提示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R2-05 第二轮停发：东门正文不在公开 DOM",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R2-06 第二轮解除只产生一笔 resume",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R2-07 东门稿恢复为生效稿",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R2-08 第二轮解除刷新后公开页恢复东门稿",
+      "ok": true,
+      "detail": "东门服务台稿：东门服务台今日正常对外服务，提供咨询、物品寄存与失物招领。\n\n加粗指引：请从东门南侧通道有序排队，凭预约码核验后入场。"
+    },
+    {
+      "name": "R2-09 第二轮公开页始终没有西门内容",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R2-10 第二轮：公开 DOM 不含配图说明唯一标记",
+      "ok": true,
+      "detail": "CAPTION_SECRET_WEST_7Q2"
+    },
+    {
+      "name": "R2-10 第二轮：公开页面可见文字不含配图说明句子",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R2-10 第二轮：公开 DOM 不含配图说明原文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R2-10 第二轮：公开 DOM 无配图说明/图片节点",
+      "ok": true,
+      "detail": "forbidden nodes=0"
+    }
+  ]
+}
